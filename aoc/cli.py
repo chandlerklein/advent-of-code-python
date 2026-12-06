@@ -62,6 +62,12 @@ def resolve_year_day(
     raise ValueError("Expected at most two date arguments: [year] [day].")
 
 
+def format_elapsed(elapsed_ms: float) -> str:
+    """Format an elapsed duration in milliseconds followed by microseconds."""
+    elapsed_us = elapsed_ms * 1000.0
+    return f"{elapsed_ms:.2f} ms / {elapsed_us:.0f} µs"
+
+
 def _display_path(path: Path) -> str:
     root = find_repo_root()
     try:
@@ -208,7 +214,7 @@ def main(
                     print(f"  {label}: (skipped)")
                 else:
                     answer, elapsed_ms = entry
-                    print(f"  {label}: {answer} ({elapsed_ms:.2f} ms)")
+                    print(f"  {label}: {answer} ({format_elapsed(elapsed_ms)})")
             return 0
 
     except (AocInputError, FileNotFoundError, ValueError) as exc:

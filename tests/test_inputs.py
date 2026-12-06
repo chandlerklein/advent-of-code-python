@@ -21,8 +21,8 @@ from aoc import (
     get_lines,
     run_solution,
 )
+from aoc.cli import format_elapsed, resolve_year_day
 from aoc.cli import main as cli_main
-from aoc.cli import resolve_year_day
 from aoc.inputs import USER_AGENT, get_session
 
 
@@ -190,6 +190,10 @@ class InputFetchingTests(unittest.TestCase):
 
 
 class RunnerAndCliTests(unittest.TestCase):
+    def test_format_elapsed(self) -> None:
+        self.assertEqual(format_elapsed(1.234), "1.23 ms / 1234 µs")
+        self.assertEqual(format_elapsed(0.423), "0.42 ms / 423 µs")
+
     def test_resolve_year_day_defaults(self) -> None:
         dec5 = date(2026, 12, 5)
         self.assertEqual(resolve_year_day([], today=dec5), (2026, 5))
@@ -313,7 +317,7 @@ class RunnerAndCliTests(unittest.TestCase):
                     self.assertEqual(code, 0)
                     output = out.getvalue()
                     self.assertIn("2026 Day 01", output)
-                    self.assertIn("Part 1: 3", output)
+                    self.assertRegex(output, r"Part 1: 3 \(\d+\.\d{2} ms / \d+ µs\)")
                     self.assertIn("Part 2: (skipped)", output)
 
     def test_cli_new_warns_but_keeps_file_when_session_missing(self) -> None:
