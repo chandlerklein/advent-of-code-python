@@ -9,6 +9,9 @@ import urllib.request
 from pathlib import Path
 
 FIRST_AOC_YEAR = 2015
+TWELVE_DAY_START_YEAR = 2025
+MAX_DAY_LEGACY = 25
+MAX_DAY_MODERN = 12
 INPUT_URL_TEMPLATE = "https://adventofcode.com/{year}/day/{day}/input"
 USER_AGENT = "https://github.com/chandlerklein/advent-of-code-python"
 SESSION_ENV_VAR = "AOC_SESSION"
@@ -35,12 +38,18 @@ def find_repo_root() -> Path:
     return Path.cwd()
 
 
+def max_day_for_year(year: int) -> int:
+    """Return the final puzzle day for a given Advent of Code year (12 since 2025, 25 before)."""
+    return MAX_DAY_MODERN if year >= TWELVE_DAY_START_YEAR else MAX_DAY_LEGACY
+
+
 def validate_year_day(year: int, day: int) -> None:
     """Validate an Advent of Code year and day."""
     if year < FIRST_AOC_YEAR:
         raise ValueError(f"Year must be >= {FIRST_AOC_YEAR}, got {year}.")
-    if not 1 <= day <= 25:
-        raise ValueError(f"Day must be between 1 and 25, got {day}.")
+    max_day = max_day_for_year(year)
+    if not 1 <= day <= max_day:
+        raise ValueError(f"Day must be between 1 and {max_day} for {year}, got {day}.")
 
 
 def _parse_env_file(env_path: Path) -> dict[str, str]:

@@ -8,7 +8,14 @@ from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
 
-from aoc.inputs import AocInputError, find_repo_root, get_input, get_input_path, validate_year_day
+from aoc.inputs import (
+    AocInputError,
+    find_repo_root,
+    get_input,
+    get_input_path,
+    max_day_for_year,
+    validate_year_day,
+)
 from aoc.runner import create_solution, run_solution
 
 COMMANDS = {"run", "new", "get"}
@@ -28,17 +35,18 @@ def resolve_year_day(
 ) -> tuple[int, int]:
     """Resolve optional [year] [day] arguments.
 
-    - 0 args: today's (year, day) during Dec 1-25
+    - 0 args: today's (year, day) during Dec 1-12 (or Dec 1-25 for pre-2025 years)
     - 1 arg:  (current_year, day)
     - 2 args: (year, day)
     """
     current_date = today or date.today()
     if len(date_args) == 0:
-        if current_date.month == 12 and 1 <= current_date.day <= 25:
+        max_day = max_day_for_year(current_date.year)
+        if current_date.month == 12 and 1 <= current_date.day <= max_day:
             return current_date.year, current_date.day
         raise ValueError(
             "Specify a day (e.g., 'aoc 1' or 'aoc 2025 1'); "
-            "omitting the day only defaults to today during Dec 1-25."
+            f"omitting the day only defaults to today during Dec 1-{max_day}."
         )
     if len(date_args) == 1:
         year = current_date.year
@@ -70,7 +78,7 @@ def _build_parser() -> argparse.ArgumentParser:
             "Examples:\n"
             "  aoc 1             Run day 1 of the current year\n"
             "  aoc 2025 1        Run 2025 day 1\n"
-            "  aoc               Run today's puzzle (Dec 1-25)\n"
+            "  aoc               Run today's puzzle (Dec 1-12)\n"
             "  aoc new 1         Create solutions/<year>/day01.py and fetch input\n"
             "  aoc get 1         Download and cache inputs/<year>/day01.txt\n"
             "  aoc get 1 --force Re-download and overwrite cached input"

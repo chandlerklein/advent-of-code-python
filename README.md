@@ -26,7 +26,7 @@ source .venv/bin/activate.fish
 
 All commands accept optional `[year] [day]` arguments:
 - Omit `year` to default to the current year (e.g., `aoc 1`).
-- Omit both during Dec 1–25 to default to today (e.g., `aoc`).
+- Omit both during Dec 1–12 to default to today (e.g., `aoc`). Years 2015–2024 support days 1–25; 2025+ support days 1–12.
 
 ```fish
 # Scaffold solutions/<year>/day<DD>.py and download inputs/<year>/day<DD>.txt

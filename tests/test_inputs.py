@@ -147,9 +147,21 @@ class InputFetchingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             get_input_path(2014, 1)
         with self.assertRaises(ValueError):
-            get_input_path(2026, 0)
+            get_input_path(2024, 0)
         with self.assertRaises(ValueError):
-            get_input_path(2026, 26)
+            get_input_path(2024, 26)
+        # 2015-2024 have days 1-25
+        self.assertTrue(get_input_path(2024, 25).name == "day25.txt")
+
+        # 2025+ have days 1-12
+        self.assertTrue(get_input_path(2025, 12).name == "day12.txt")
+        self.assertTrue(get_input_path(2026, 12).name == "day12.txt")
+        with self.assertRaises(ValueError):
+            get_input_path(2025, 13)
+        with self.assertRaises(ValueError):
+            get_input_path(2026, 13)
+        with self.assertRaises(ValueError):
+            get_input_path(2026, 0)
 
     def test_http_errors_have_helpful_messages_and_never_leak_cookie(self) -> None:
         secret = "super_secret_session_12345"
@@ -183,6 +195,15 @@ class RunnerAndCliTests(unittest.TestCase):
         self.assertEqual(resolve_year_day([], today=dec5), (2026, 5))
         self.assertEqual(resolve_year_day(["1"], today=dec5), (2026, 1))
         self.assertEqual(resolve_year_day(["2025", "12"], today=dec5), (2025, 12))
+        self.assertEqual(resolve_year_day(["2024", "25"], today=dec5), (2024, 25))
+
+        # 2025+ only default to today through Dec 12
+        self.assertEqual(resolve_year_day([], today=date(2026, 12, 12)), (2026, 12))
+        with self.assertRaises(ValueError):
+            resolve_year_day([], today=date(2026, 12, 13))
+
+        # Pre-2025 years still allow Dec 1-25
+        self.assertEqual(resolve_year_day([], today=date(2024, 12, 25)), (2024, 25))
 
         jan10 = date(2026, 1, 10)
         with self.assertRaises(ValueError):

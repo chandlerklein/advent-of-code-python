@@ -7,6 +7,7 @@ from aoc.inputs import (
     get_input,
     get_input_path,
     get_lines,
+    max_day_for_year,
 )
 from aoc.runner import create_solution, get_solution_path, run_solution
 
@@ -19,5 +20,6 @@ __all__ = [
     "get_input_path",
     "get_lines",
     "get_solution_path",
+    "max_day_for_year",
     "run_solution",
 ]
