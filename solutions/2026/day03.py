@@ -12,17 +12,17 @@ def part1(data: str):
         for c in range(n - 1):
             if mp[r][c] == GROUND:
                 continue
-            l = 1
+            length = 1
             while True:
-                if c + l >= n or r + l >= n:
+                if c + length >= n or r + length >= n:
                     break
                 if (
-                    mp[r][c + l] == TREE
-                    and mp[r + l][c] == TREE
-                    and mp[r + l][c + l] == TREE
+                    mp[r][c + length] == TREE
+                    and mp[r + length][c] == TREE
+                    and mp[r + length][c + length] == TREE
                 ):
                     count += 1
-                l += 1
+                length += 1
     return count
 
 
