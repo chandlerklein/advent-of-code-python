@@ -37,11 +37,11 @@ def part2(data: str):
             if mp[r][c] == GROUND:
                 continue
             for dr in range(c + 1):
-                for l in range(1, min(n - c, n - dr - r)):
+                for dc in range(1, min(n - c, n - dr - r)):
                     if (
-                        mp[r + dr][c + l] == TREE
-                        and mp[r + l][c - dr] == TREE
-                        and mp[r + dr + l][c + l - dr] == TREE
+                        mp[r + dr][c + dc] == TREE
+                        and mp[r + dc][c - dr] == TREE
+                        and mp[r + dr + dc][c + dc - dr] == TREE
                     ):
                         count += 1
     return count
