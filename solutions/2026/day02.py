@@ -25,7 +25,5 @@ def part1(data: str):
 
 
 def part2(data: str):
-    sorted_data: str = "".join(
-        sorted(data.strip(), key=lambda color: COLOR_SORT_ORDER[color])
-    )
+    sorted_data: str = "".join(sorted(data.strip(), key=COLOR_SORT_ORDER.__getitem__))
     return part1(sorted_data)
